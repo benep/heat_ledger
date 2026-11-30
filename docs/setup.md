@@ -113,8 +113,8 @@ counter.
 
 ![Step 4: the thermostats, one per room](assets/screenshots/setup-thermostats.png){ .screenshot }
 
-- Each room heating is named after its thermostat. Many thermostats carry the name of their room, so you see room
-  names here.
+- Each room heating is named after its thermostat and goes into its area. Name it best for what it is (*Radiator*,
+  *Underfloor heating*): Home Assistant shows the room through the area, as it does for lights.
 - If a thermostat also reports its heating demand in % (Tado, for example), Heat Ledger uses that automatically.
 - A room with two radiators and one thermostat counts as one room heating.
 

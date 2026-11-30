@@ -35,7 +35,7 @@ Go to **Settings → Dashboards → Energy** and open the tab **Gas**.
    gas meter in m³ that is already there; what happens to its history is explained below. You can enter a price
    here as well, per kWh of heat (see below).
 2. **The rooms.** Under **Individual gas devices**, click **Add device** and choose the **Heat** sensor of a room
-   heating. Repeat for every room.
+   heating. Give it a **Display name** with the room, for example *Living room radiator*. Repeat for every room.
 3. **The hot water.** Add its **Heat** sensor the same way.
 
 </div>
@@ -61,8 +61,9 @@ Go to **Settings → Dashboards → Energy** and open the tab **Gas**.
 
 !!! tip "Display name"
 
-    The dashboard shows the name you enter in the **Display name** field. Without one, it shows the sensor's name,
-    for example *Living room Heat*.
+    The charts show only one name per device, without its area: *Radiator* nine times does not help there. So the
+    room goes into the display name, as for lights on the electricity tab. Without a display name, the dashboard
+    shows the sensor's name, for example *Radiator Heat*.
 
 **Untracked** is what your source counted beyond the room heating and the hot water: the fixed losses, if you entered
 any, and the heat from before you set up Heat Ledger, unless you had the past days calculated.
@@ -88,8 +89,8 @@ heat pump first and gas or oil last, just as the electricity tab puts the sun be
 reordered. If you remove one and add it again, it moves to the end; its history and costs so far stay, you only enter
 its price again.
 
-Home Assistant colors all gas sources in shades of the same red. A
-[theme](https://www.home-assistant.io/integrations/frontend/#defining-themes) gives them colors of their own, one per
+Home Assistant colours all gas sources in shades of the same red. A
+[theme](https://www.home-assistant.io/integrations/frontend/#defining-themes) gives them colours of their own, one per
 place in the list:
 
 ```yaml
@@ -101,7 +102,7 @@ frontend:
       energy-gas-color-2: "#8e021b"  # gas: the red of Home Assistant
 ```
 
-Then choose the theme in your profile. If you already use a theme, add the three lines to it. The colors apply to the
+Then choose the theme in your profile. If you already use a theme, add the three lines to it. The colours apply to the
 bars and the totals; in the gas flow all sources stay red.
 
 ## A heat dashboard
@@ -110,7 +111,14 @@ The electricity tab has charts per device; the gas tab does not have them yet. H
 show them for the gas devices. With them you can build a dashboard of its own for your heat: everything of the gas
 tab, plus your rooms over time and compared.
 
-![A heat dashboard: heat per day, totals, the rooms per day and compared, and the heat flow](assets/screenshots/heat-dashboard.png){ .screenshot }
+![A heat dashboard: heat per day, totals, the individual devices over time and compared, and the heat flow](assets/screenshots/heat-dashboard.png){ .screenshot }
+
+You choose the period at the bottom, as in the Energy dashboard: from a day to a year. For a year, **Individual
+devices detail usage** shows one bar per month, for today one per hour.
+
+![Individual devices detail usage over this year: in winter the rooms are heated, in summer only the hot water is left](assets/screenshots/heat-devices-year.png){ .screenshot }
+
+![Individual devices detail usage for today: the heat of every hour](assets/screenshots/heat-devices-today.png){ .screenshot }
 
 The two cards show the rooms and the hot water you added to the gas tab of the Energy dashboard. As long as there
 are none, they show all room heating and hot water of Heat Ledger by themselves. So this dashboard already works
@@ -158,11 +166,11 @@ before Home Assistant 2026.12, only without the heat flow, which came with that 
                 grid_options:
                   columns: 12
               - type: custom:heat-ledger-gas-devices-detail-graph
-                title: Rooms per day
+                title: Individual devices detail usage
                 grid_options:
                   columns: 36
               - type: custom:heat-ledger-gas-devices-graph
-                title: Rooms compared
+                title: Individual devices total usage
                 modes:
                   - pie
                   - bar
@@ -207,11 +215,11 @@ before Home Assistant 2026.12, only without the heat flow, which came with that 
                 grid_options:
                   columns: 12
               - type: custom:heat-ledger-gas-devices-detail-graph
-                title: Rooms per day
+                title: Individual devices detail usage
                 grid_options:
                   columns: 36
               - type: custom:heat-ledger-gas-devices-graph
-                title: Rooms compared
+                title: Individual devices total usage
                 modes:
                   - pie
                   - bar
@@ -229,7 +237,7 @@ If your heat source has a price on the gas tab (see [Set it up](#set-it-up)), bo
 top right corner: **kWh** or your currency, for example **€**. On **€** they show what each room and the hot water
 cost.
 
-![The two room cards switched to costs: euros per day and per room](assets/screenshots/heat-dashboard-costs.png){ .screenshot }
+![The two individual device cards switched to costs: euros per day and per device](assets/screenshots/heat-dashboard-costs.png){ .screenshot }
 
 A room costs its heat times the price of your heat source. The rooms therefore add up to the costs in the totals,
 less the heat that no room took. If Home Assistant was off for a while, the totals lack the costs of the heat from

@@ -35,7 +35,7 @@ picker, same sources and rooms from your energy settings, plus the room charts t
 rooms show up by themselves. The [help pages](https://benep.github.io/heat_ledger/energy-dashboard/#a-heat-dashboard)
 have it ready to copy.
 
-![A heat dashboard: heat per day, totals, the rooms per day and compared, and the heat flow](https://raw.githubusercontent.com/benep/heat_ledger/main/docs/assets/screenshots/heat-dashboard.png)
+![A heat dashboard: heat per day, totals, the individual devices over time and compared, and the heat flow](https://raw.githubusercontent.com/benep/heat_ledger/main/docs/assets/screenshots/heat-dashboard.png)
 
 ## Does it fit your home?
 

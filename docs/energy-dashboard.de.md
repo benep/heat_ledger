@@ -36,7 +36,8 @@ Gehe zu **Einstellungen → Dashboards → Energie** und öffne den Reiter **Gas
    Heat Ledger. Einen Gaszähler in m³, der schon drinsteht, entferne; was dabei mit seinem Verlauf geschieht, steht
    unten. Einen Preis kannst du hier auch eintragen, pro kWh Wärme (siehe unten).
 2. **Die Räume.** Klicke unter **Einzelne Gasgeräte** auf **Gerät hinzufügen** und wähle den Sensor **Wärme** einer
-   Raumheizung. Wiederhole das für jeden Raum.
+   Raumheizung. Gib ihm einen **Anzeigenamen** mit dem Raum, zum Beispiel *Heizkörper Wohnzimmer*. Wiederhole das
+   für jeden Raum.
 3. **Das Warmwasser.** Trage seinen Sensor **Wärme** genauso ein.
 
 </div>
@@ -63,8 +64,9 @@ Gehe zu **Einstellungen → Dashboards → Energie** und öffne den Reiter **Gas
 
 !!! tip "Anzeigename"
 
-    Das Dashboard zeigt den Namen, den du im Feld **Anzeigename** einträgst. Ohne ihn zeigt es den Namen des Sensors,
-    zum Beispiel *Wohnzimmer Wärme*.
+    Die Diagramme zeigen pro Gerät nur einen Namen, ohne den Bereich: neunmal *Heizkörper* hilft dort nicht weiter.
+    Deshalb kommt der Raum in den Anzeigenamen, wie bei Lampen im Strom-Reiter. Ohne Anzeigenamen zeigt das
+    Dashboard den Namen des Sensors, zum Beispiel *Heizkörper Wärme*.
 
 **Nicht erfasst** ist, was deine Quelle über die Raumheizungen und das Warmwasser hinaus gezählt hat: die festen
 Verluste, falls du welche eingetragen hast, und die Wärme aus der Zeit, bevor du Heat Ledger eingerichtet hast, außer
@@ -115,7 +117,14 @@ Der Strom-Reiter hat Diagramme pro Gerät, der Gas-Reiter noch nicht. Heat Ledge
 die Gasgeräte zeigen. Damit baust du dir ein eigenes Dashboard für deine Wärme: alles aus dem Gas-Reiter, dazu deine
 Räume im Verlauf und im Vergleich.
 
-![Ein Wärme-Dashboard: Wärme pro Tag, Summen, die Räume pro Tag und im Vergleich und der Wärmefluss](assets/screenshots/heat-dashboard.png){ .screenshot }
+![Ein Wärme-Dashboard: Wärme pro Tag, Summen, die Einzelgeräte im Verlauf und im Vergleich und der Wärmefluss](assets/screenshots/heat-dashboard.png){ .screenshot }
+
+Den Zeitraum wählst du unten, wie im Energie-Dashboard: von einem Tag bis zu einem Jahr. Für ein Jahr zeigt
+**Details Einzelgeräte** einen Balken pro Monat, für heute einen pro Stunde.
+
+![Details Einzelgeräte über dieses Jahr: im Winter heizen die Räume, im Sommer bleibt nur das Warmwasser](assets/screenshots/heat-devices-year.png){ .screenshot }
+
+![Details Einzelgeräte für heute: die Wärme jeder Stunde](assets/screenshots/heat-devices-today.png){ .screenshot }
 
 Die beiden Karten zeigen die Räume und das Warmwasser, die du im Gas-Reiter des Energie-Dashboards eingetragen hast.
 Solange dort keine stehen, zeigen sie von selbst alle Raumheizungen und das Warmwasser von Heat Ledger. So
@@ -165,11 +174,11 @@ funktioniert dieses Dashboard schon vor Home Assistant 2026.12, nur ohne den Wä
                 grid_options:
                   columns: 12
               - type: custom:heat-ledger-gas-devices-detail-graph
-                title: Räume pro Tag
+                title: Details Einzelgeräte
                 grid_options:
                   columns: 36
               - type: custom:heat-ledger-gas-devices-graph
-                title: Räume im Vergleich
+                title: Einzelgeräte
                 modes:
                   - pie
                   - bar
@@ -214,11 +223,11 @@ funktioniert dieses Dashboard schon vor Home Assistant 2026.12, nur ohne den Wä
                 grid_options:
                   columns: 12
               - type: custom:heat-ledger-gas-devices-detail-graph
-                title: Räume pro Tag
+                title: Details Einzelgeräte
                 grid_options:
                   columns: 36
               - type: custom:heat-ledger-gas-devices-graph
-                title: Räume im Vergleich
+                title: Einzelgeräte
                 modes:
                   - pie
                   - bar
@@ -236,7 +245,7 @@ Hat deine Wärmequelle im Gas-Reiter einen Preis (siehe [Einrichten](#einrichten
 einen kleinen Umschalter: **kWh** oder deine Währung, zum Beispiel **€**. Auf **€** zeigen sie, was jeder Raum und
 das Warmwasser gekostet haben.
 
-![Die beiden Raum-Karten auf Kosten umgeschaltet: Euro pro Tag und pro Raum](assets/screenshots/heat-dashboard-costs.png){ .screenshot }
+![Die beiden Karten der Einzelgeräte auf Kosten umgeschaltet: Euro pro Tag und pro Gerät](assets/screenshots/heat-dashboard-costs.png){ .screenshot }
 
 Ein Raum kostet seine Wärme mal den Preis deiner Wärmequelle. Die Räume ergeben zusammen also die Kosten aus den
 Summen, abzüglich der Wärme, die kein Raum abgenommen hat. War Home Assistant eine Weile aus, fehlen den Summen die

@@ -113,8 +113,8 @@ Wähle die **Thermostate** deiner Heizkörper oder Fußbodenheizung. Jedes wird 
 
 ![Schritt 4: die Thermostate, eines pro Raum](assets/screenshots/setup-thermostats.png){ .screenshot }
 
-- Jede Raumheizung heißt wie ihr Thermostat. Viele Thermostate tragen den Namen ihres Raums, deshalb siehst du hier
-  Raumnamen.
+- Jede Raumheizung heißt wie ihr Thermostat und kommt in seinen Bereich. Am besten heißt sie, was sie ist
+  (*Heizkörper*, *Fußbodenheizung*): Den Raum zeigt Home Assistant über den Bereich, wie bei Lampen.
 - Meldet ein Thermostat auch seinen Heizbedarf in % (zum Beispiel Tado), nimmt Heat Ledger den von selbst.
 - Ein Raum mit zwei Heizkörpern und einem Thermostat zählt als eine Raumheizung.
 
