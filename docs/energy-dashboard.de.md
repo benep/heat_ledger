@@ -87,6 +87,28 @@ Sie tauchen zweimal auf: im Strom-Reiter als Strom, im Gas-Reiter als Wärme. Do
 werden nicht addiert. Setze den Preis der Wärmequelle im Gas-Reiter auf **0**, sonst stehen die Kosten doppelt in der
 Übersicht.
 
+## Mehrere Wärmequellen
+
+Trage jede Quelle unter **Gasverbrauch** ein. Die erste liegt in den Balken unten: Trage Solarthermie, Holz oder
+Wärmepumpe zuerst ein und Gas oder Öl zuletzt, so wie im Strom-Reiter die Sonne unter dem Netzbezug liegt.
+Umsortieren lassen sich die Quellen nicht. Entfernst du eine und fügst sie wieder hinzu, steht sie hinten; Verlauf und
+bisherige Kosten bleiben, nur den Preis trägst du neu ein.
+
+Home Assistant färbt alle Gas-Quellen in Abstufungen desselben Rots. Eigene Farben bekommen sie über ein
+[Theme](https://www.home-assistant.io/integrations/frontend/#defining-themes), eine Farbe pro Platz in der Liste:
+
+```yaml
+frontend:
+  themes:
+    Wärmequellen:
+      energy-gas-color-0: "#fdd835"  # Solarthermie: Gelb, anders als das Orange der PV
+      energy-gas-color-1: "#795548"  # Holz: Braun
+      energy-gas-color-2: "#8e021b"  # Gas: das Rot von Home Assistant
+```
+
+Wähle das Theme danach in deinem Profil. Nutzt du schon ein Theme, ergänze die drei Zeilen dort. Die Farben gelten
+für die Balken und die Summen; im Gasdurchfluss bleiben alle Quellen rot.
+
 ## Ein Wärme-Dashboard
 
 Der Strom-Reiter hat Diagramme pro Gerät, der Gas-Reiter noch nicht. Heat Ledger bringt zwei Karten mit, die sie für

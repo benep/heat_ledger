@@ -81,6 +81,29 @@ They show up twice: on the electricity tab as electricity, on the gas tab as hea
 tabs are not added up. Set the price of the heat source on the gas tab to **0**, otherwise the costs appear twice in
 the overview.
 
+## Several heat sources
+
+Add each source under **Gas consumption**. The first one is at the bottom of the bars: add solar thermal, wood or a
+heat pump first and gas or oil last, just as the electricity tab puts the sun below the grid. The sources cannot be
+reordered. If you remove one and add it again, it moves to the end; its history and costs so far stay, you only enter
+its price again.
+
+Home Assistant colors all gas sources in shades of the same red. A
+[theme](https://www.home-assistant.io/integrations/frontend/#defining-themes) gives them colors of their own, one per
+place in the list:
+
+```yaml
+frontend:
+  themes:
+    Heat sources:
+      energy-gas-color-0: "#fdd835"  # solar thermal: yellow, unlike the orange of solar panels
+      energy-gas-color-1: "#795548"  # wood: brown
+      energy-gas-color-2: "#8e021b"  # gas: the red of Home Assistant
+```
+
+Then choose the theme in your profile. If you already use a theme, add the three lines to it. The colors apply to the
+bars and the totals; in the gas flow all sources stay red.
+
 ## A heat dashboard
 
 The electricity tab has charts per device; the gas tab does not have them yet. Heat Ledger brings two cards that
