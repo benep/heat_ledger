@@ -10,7 +10,7 @@ einzelne Geräte: welcher Raum wie viel Wärme verbraucht hat, pro Tag, Woche od
 
 ## So sieht es aus
 
-![Der Gas-Reiter: Wärme pro Tag und ihr Weg von der Wärmequelle über die Stockwerke zu den Räumen und dem Warmwasser](assets/screenshots/energy-dashboard.png){ .screenshot }
+![Der Gas-Reiter: Wärme pro Tag und ihr Weg von Gastherme, Solarthermie und Kaminofen über die Stockwerke zu den Räumen und dem Warmwasser](assets/screenshots/energy-dashboard.png){ .screenshot }
 
 Home Assistant gruppiert die Räume selbst nach **Stockwerk** und **Bereich**. Heat Ledger legt jede Raumheizung in
 den Bereich ihres Thermostats; gib deinen Bereichen ein Stockwerk (**Einstellungen → Bereiche, Labels & Zonen**),
@@ -27,7 +27,7 @@ Gehe zu **Einstellungen → Dashboards → Energie** und öffne den Reiter **Gas
     **Gas-Quelle in kWh zählen**. Zählt dein Gaszähler in m³, nimm ihn hier nicht als Gas-Quelle, sondern den Sensor
     **Erzeugte Wärme** von Heat Ledger. Das ist dein Zähler mal dem Faktor, in kWh.
 
-![Der Gas-Bereich der Energie-Einstellungen, mit der Quelle und den einzelnen Geräten](assets/screenshots/energy-gas-settings.png){ .screenshot }
+![Der Gas-Bereich der Energie-Einstellungen, mit den drei Quellen und den einzelnen Geräten](assets/screenshots/energy-gas-settings.png){ .screenshot }
 
 <div class="steps" markdown>
 

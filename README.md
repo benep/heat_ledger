@@ -16,7 +16,7 @@ Your gas meter, your oil consumption or your heat pump tells Home Assistant how 
 Ledger splits that heat between your rooms and your hot water and gives each of them a counter in kWh. No new
 hardware: it works with the meter and the thermostats you already have.
 
-![The gas tab of the Energy dashboard: the heat flows from the boiler through the floors to every room and the hot water](https://raw.githubusercontent.com/benep/heat_ledger/main/docs/assets/screenshots/energy-sankey.png)
+![The gas tab of the Energy dashboard: the heat flows from three sources through the floors to every room and the hot water](https://raw.githubusercontent.com/benep/heat_ledger/main/docs/assets/screenshots/energy-sankey.png)
 *The gas flow in the Energy dashboard, from Home Assistant 2026.12 on. Before that, the heat dashboard below shows
 the rooms.*
 

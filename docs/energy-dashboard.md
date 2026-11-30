@@ -10,7 +10,7 @@ individual devices: which room used how much heat, per day, week or month.
 
 ## What it will look like
 
-![The gas tab: heat per day, and its flow from the heat source through the floors to the rooms and the hot water](assets/screenshots/energy-dashboard.png){ .screenshot }
+![The gas tab: heat per day, and its flow from gas boiler, solar thermal and wood stove through the floors to the rooms and the hot water](assets/screenshots/energy-dashboard.png){ .screenshot }
 
 Home Assistant groups the rooms by **floor** and **area** by itself. Heat Ledger puts every room heating into the area
 of its thermostat; give your areas a floor (**Settings → Areas, labels & zones**), and the grouping follows.
@@ -26,7 +26,7 @@ Go to **Settings → Dashboards → Energy** and open the tab **Gas**.
     kWh** as well. If your gas meter counts m³, do not use it as gas source here: use the sensor **Heat produced** of
     Heat Ledger instead. It is your meter times the factor, in kWh.
 
-![The gas section of the Energy settings, with the source and the individual devices](assets/screenshots/energy-gas-settings.png){ .screenshot }
+![The gas section of the Energy settings, with the three sources and the individual devices](assets/screenshots/energy-gas-settings.png){ .screenshot }
 
 <div class="steps" markdown>
 

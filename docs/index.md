@@ -12,7 +12,7 @@ so you can see it per room, right in the Energy dashboard.
 - **A counter for hot water**, if your boiler also heats a hot water tank.
 - **A picture in the Energy dashboard**: which room used how much, per day, week or month.
 
-![The gas tab of the Energy dashboard with the heat split between rooms](assets/screenshots/energy-sankey.png){ .screenshot }
+![The gas tab of the Energy dashboard with the heat of three sources split between rooms](assets/screenshots/energy-sankey.png){ .screenshot }
 
 ## What you need
 

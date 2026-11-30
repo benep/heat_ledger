@@ -12,7 +12,7 @@ damit du sie pro Raum siehst, direkt im Energie-Dashboard.
 - **Einen Zähler fürs Warmwasser**, wenn deine Heizung auch einen Warmwasserspeicher heizt.
 - **Ein Bild im Energie-Dashboard**: welcher Raum wie viel verbraucht hat, pro Tag, Woche oder Monat.
 
-![Der Gas-Reiter des Energie-Dashboards mit der Wärme aufgeteilt auf die Räume](assets/screenshots/energy-sankey.png){ .screenshot }
+![Der Gas-Reiter des Energie-Dashboards mit der Wärme dreier Quellen, aufgeteilt auf die Räume](assets/screenshots/energy-sankey.png){ .screenshot }
 
 ## Was du brauchst
 
