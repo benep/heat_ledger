@@ -121,6 +121,22 @@
     If your meter is a **template**, prevent it: give the template an `availability` template, so it is *unavailable*
     instead of 0 while its inputs are missing.
 
+??? question "What happens on a restart or a power cut?"
+
+    Heat Ledger keeps its state: no counter jumps, and nothing is counted twice. But it only shares out what your heat
+    source counts:
+
+    - **If the source keeps counting in the device** (gas meter, heat meter, the counter of the boiler or the heat
+      pump), Heat Ledger books what it counted in the meantime after the start. It does not know which rooms heated in
+      that time: the heat goes to the rooms that heat after the start.
+    - **If Home Assistant calculates the source itself** (from a burner sensor, a template or a power meter, also
+      Fuel Ledger with an on/off sensor), it counts nothing while Home Assistant is down. That heat is then missing in
+      the source and in the rooms. After a power cut, the heating usually runs again while Home Assistant is still
+      starting.
+
+    If a thermostat or a pump is not available yet after the start, the heat waits until it is back (attribute
+    **Blocked by** of the sensor **Unassigned heat**).
+
 ??? question "A heat pump shows up twice in the Energy dashboard."
 
     That is right: on the electricity tab as electricity, on the gas tab as heat. The tabs are not added up. Set the

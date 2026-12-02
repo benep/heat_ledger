@@ -56,6 +56,11 @@ ein kleiner im WC. Dafür gibt es zwei Felder, nimm **eines** davon:
 Du kannst beides mischen: ein Raum mit Nennleistung, ein anderer mit Fläche. Lässt du beide Felder leer, zählt der
 Raum als 1000 W.
 
+Die Größe ist nur ein **Gewicht**: Ein Heizkörper mit 1800 W bekommt bei gleicher Anforderung anderthalbmal so viel
+wie einer mit 1200 W. Wie warm das Heizwasser ist, ändert die Aufteilung nicht, denn es ist für alle Heizkörper gleich
+warm. Wie viel ein Heizkörper bei anderen Temperaturen wirklich abgibt, steht unter
+[Häufige Fragen](faq.md#die-zahlen).
+
 !!! info "Heizkörper, die nur lauwarm werden"
 
     Die Nennleistung gilt für einen Heizkörper, der genug Wasser bekommt. In einer Anlage ohne hydraulischen Abgleich

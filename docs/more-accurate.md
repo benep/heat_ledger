@@ -53,6 +53,10 @@ as a small one in the toilet. Two fields, use **one** of them:
 You can mix them: one room with nominal power, the other with floor area. Leave both empty and the room counts as
 1000 W.
 
+The size is only a **weight**: a radiator of 1800 W gets one and a half times as much as one of 1200 W at the same
+demand. How warm the heating water is does not change the split, because it is equally warm for all radiators. How
+much a radiator really gives off at other temperatures is in [Questions](faq.md#the-numbers).
+
 !!! info "Radiators that only get lukewarm"
 
     The nominal power holds for a radiator that gets enough water. In a system without hydraulic balancing, some

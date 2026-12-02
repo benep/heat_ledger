@@ -130,6 +130,22 @@
     Ist dein Zähler ein **Template**, verhindere es: Gib dem Template ein `availability`-Template, damit es *nicht
     verfügbar* ist statt 0, solange seine Eingänge fehlen.
 
+??? question "Was passiert bei einem Neustart oder Stromausfall?"
+
+    Heat Ledger behält seinen Stand: Kein Zähler springt, und nichts wird doppelt gezählt. Es verteilt aber nur, was
+    deine Wärmequelle zählt:
+
+    - **Zählt die Quelle im Gerät weiter** (Gaszähler, Wärmemengenzähler, der Zähler des Kessels oder der
+      Wärmepumpe), bucht Heat Ledger nach dem Start, was sie in der Zwischenzeit gezählt hat. Welche Räume in dieser
+      Zeit geheizt haben, weiß es nicht: Die Wärme bekommen die Räume, die nach dem Start heizen.
+    - **Rechnet Home Assistant die Quelle selbst aus** (aus einem Brenner-Sensor, einem Template oder einer
+      Leistungsmessung, auch Fuel Ledger mit einem An/aus-Sensor), zählt sie nichts, solange Home Assistant nicht
+      läuft. Diese Wärme fehlt dann in der Quelle und in den Räumen. Nach einem Stromausfall läuft die Heizung meist
+      schon wieder, während Home Assistant noch startet.
+
+    Ist ein Thermostat oder eine Pumpe nach dem Start noch nicht verfügbar, wartet die Wärme, bis es wieder da ist
+    (Attribut **Blockiert durch** des Sensors **Nicht verteilte Wärme**).
+
 ??? question "Eine Wärmepumpe taucht im Energie-Dashboard zweimal auf."
 
     Das stimmt so: im Strom-Reiter als Strom, im Gas-Reiter als Wärme. Die Reiter werden nicht addiert. Setze den Preis
@@ -158,8 +174,8 @@
 
 ??? question "Etwas stimmt nicht. Wie melde ich das?"
 
-    Eröffne ein Issue auf [GitHub](https://github.com/benep/heat_ledger/issues). Hänge bitte die **Diagnose** an: auf
-    der Seite der Integration die drei Punkte, **Diagnose herunterladen**. Sie enthält deine Einrichtung, den Stand der
-    Aufteilung und den Verlauf der letzten 7 Tage: der Entitäten, die Heat Ledger liest (Zähler, Thermostate, Pumpen),
-    und seiner eigenen Sensoren. Sonst nichts. Damit lässt sich die Aufteilung genau so nachrechnen, wie sie bei dir
-    lief.
+    Eröffne ein Issue auf [GitHub](https://github.com/benep/heat_ledger/issues). Hänge bitte die **Diagnosedaten**
+    an: auf der Seite der Integration die drei Punkte, **Diagnosedaten herunterladen**. Sie enthalten deine
+    Einrichtung, den Stand der Aufteilung und den Verlauf der letzten 7 Tage: der Entitäten, die Heat Ledger liest
+    (Zähler, Thermostate, Pumpen), und seiner eigenen Sensoren. Sonst nichts. Damit lässt sich die Aufteilung genau so
+    nachrechnen, wie sie bei dir lief.
