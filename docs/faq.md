@@ -82,8 +82,10 @@
 
     Divide a room's heat by the time its thermostat was heating, and sometimes the result is above its nominal power.
     The nominal power holds at 75/65 °C: with hotter water a radiator gives off a little more (about a quarter more at
-    90/70 °C), with cooler water much less (about half at 55/45 °C). For the split this does not matter, because the
-    nominal power is only a weight and the water temperature is the same for all radiators.
+    90/70 °C), with cooler water much less (about half at 55/45 °C). For the split this hardly matters: the nominal
+    power is only a weight, and hotter or cooler water changes the output of all radiators in almost the same
+    proportion. A distant radiator whose water has cooled on the way, or that gets too little of it, gives off less;
+    see the question on hydraulic balancing above.
 
     Within an hour, a room can get much more: heat that arrived while no room asked for any waits and then goes to the
     next rooms that do. A room that heats briefly after a pause gets all of it. If a room stays far above what its
@@ -164,7 +166,10 @@
 
 ??? question "Something is wrong. How do I report it?"
 
-    Open an issue on [GitHub](https://github.com/benep/heat_ledger/issues). Please attach the **diagnostics**: on the
-    integration page, the three dots, **Download diagnostics**. It contains your setup, the state of the split, and what
-    the entities Heat Ledger reads (your meter, thermostats and pumps) and its own sensors recorded over the last 7 days,
-    nothing else. With it, the split can be calculated again exactly as it ran at your place.
+    Open an issue on [GitHub](https://github.com/benep/heat_ledger/issues) and describe what is wrong.
+
+    Please do **not** attach the **diagnostics** to the issue. They contain your setup, the state of the split, and
+    what the entities Heat Ledger reads (your meter, thermostats and pumps) and its own sensors recorded over the last
+    7 days. That shows when you heated. If they are needed, we share them only in a private way. With them, the split
+    can then be calculated again exactly as it ran at your place. You find them on the integration page, the three
+    dots, **Download diagnostics**.

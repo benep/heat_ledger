@@ -14,15 +14,10 @@ body:
       description: What you did, what you saw, and what you expected instead.
     validations:
       required: true
-  - type: textarea
-    id: diagnostics
+  - type: markdown
     attributes:
-      label: Diagnostics
-      description: |
-        On the integration page, the three dots of Heat Ledger, **Download diagnostics**, then drag the file here.
-        It contains your setup, the state of the split and the entities Heat Ledger reads, nothing else.
-    validations:
-      required: true
+      value: |
+        **Diagnostics:** please do not attach them here. They contain what your thermostats and meters recorded over the last 7 days, which shows when you heated. If they are needed, we share them only in a private way.
   - type: input
     id: ha_version
     attributes:

@@ -54,8 +54,10 @@ You can mix them: one room with nominal power, the other with floor area. Leave 
 1000 W.
 
 The size is only a **weight**: a radiator of 1800 W gets one and a half times as much as one of 1200 W at the same
-demand. How warm the heating water is does not change the split, because it is equally warm for all radiators. How
-much a radiator really gives off at other temperatures is in [Questions](faq.md#the-numbers).
+demand. Hotter or cooler heating water changes the output of all radiators in almost the same proportion, so the
+split hardly changes. A distant radiator whose water has cooled on the way, or that gets too little of it, gives off
+less than its nominal power: see the note below. How much a radiator really gives off at other temperatures is in
+[Questions](faq.md#the-numbers).
 
 !!! info "Radiators that only get lukewarm"
 

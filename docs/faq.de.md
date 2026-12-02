@@ -89,8 +89,9 @@
     Teilst du die Wärme eines Raums durch die Zeit, in der sein Thermostat geheizt hat, liegt das Ergebnis manchmal
     über seiner Nennleistung. Die Nennleistung gilt bei 75/65 °C: Mit heißerem Wasser gibt ein Heizkörper etwas mehr
     ab (bei 90/70 °C etwa ein Viertel), mit kühlerem deutlich weniger (bei 55/45 °C etwa die Hälfte). Für die
-    Aufteilung spielt das keine Rolle, denn die Nennleistung ist nur ein Gewicht, und das Wasser ist für alle
-    Heizkörper gleich warm.
+    Aufteilung spielt das kaum eine Rolle: Die Nennleistung ist nur ein Gewicht, und heißeres oder kühleres Wasser
+    ändert die Abgabe aller Heizkörper fast im selben Verhältnis. Ein entfernter Heizkörper, dessen Wasser unterwegs
+    abgekühlt ist oder der zu wenig davon bekommt, gibt weniger ab; siehe die Frage zum hydraulischen Abgleich oben.
 
     Innerhalb einer Stunde kann ein Raum viel mehr bekommen: Wärme, die ankam, während kein Raum Wärme wollte, wartet
     und geht dann an die nächsten Räume, die anfordern. Ein Raum, der nach einer Pause kurz heizt, bekommt sie ganz.
@@ -174,8 +175,10 @@
 
 ??? question "Etwas stimmt nicht. Wie melde ich das?"
 
-    Eröffne ein Issue auf [GitHub](https://github.com/benep/heat_ledger/issues). Hänge bitte die **Diagnosedaten**
-    an: auf der Seite der Integration die drei Punkte, **Diagnosedaten herunterladen**. Sie enthalten deine
-    Einrichtung, den Stand der Aufteilung und den Verlauf der letzten 7 Tage: der Entitäten, die Heat Ledger liest
-    (Zähler, Thermostate, Pumpen), und seiner eigenen Sensoren. Sonst nichts. Damit lässt sich die Aufteilung genau so
-    nachrechnen, wie sie bei dir lief.
+    Eröffne ein Issue auf [GitHub](https://github.com/benep/heat_ledger/issues) und beschreib, was nicht stimmt.
+
+    Hänge die **Diagnosedaten** bitte **nicht** an das Issue. Sie enthalten deine Einrichtung, den Stand der
+    Aufteilung und den Verlauf der letzten 7 Tage: der Entitäten, die Heat Ledger liest (Zähler, Thermostate, Pumpen),
+    und seiner eigenen Sensoren. Daraus lässt sich ablesen, wann bei dir geheizt wurde. Werden sie gebraucht, teilen wir
+    sie nur über einen privaten Weg. Damit lässt sich die Aufteilung dann genau so nachrechnen, wie sie bei dir lief.
+    Du findest sie auf der Seite der Integration unter den drei Punkten, **Diagnosedaten herunterladen**.

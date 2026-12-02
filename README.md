@@ -129,8 +129,8 @@ Heat Ledger is in **beta**.
 - [Questions](https://benep.github.io/heat_ledger/faq/) answers the common ones: how accurate it is, why a room
   gets nothing, what to do about a spike.
 - Something is wrong, or the numbers look odd? [Open an issue](https://github.com/benep/heat_ledger/issues) and
-  attach the **diagnostics**: on the integration page, the three dots, **Download diagnostics**. It contains your
-  setup and what the entities Heat Ledger reads and its own sensors recorded over the last 7 days, nothing else.
+  describe it. Please do not attach the **diagnostics** there: they contain what your thermostats and meters
+  recorded over the last 7 days. If they are needed, we share them only in a private way.
 
 ## For developers
 
