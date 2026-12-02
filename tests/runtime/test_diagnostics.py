@@ -32,6 +32,7 @@ async def test_diagnostics_of_a_running_plant(hass: HomeAssistant, entry: MockCo
     result = await async_get_config_entry_diagnostics(hass, entry)
     json.dumps(result)  # the download is JSON
 
+    assert next(iter(result)) == "notice"  # the first thing in the file
     assert result["loaded"] is True
     assert result["versions"]["heat_ledger"]
     assert {s["id"] for s in result["subentries"]} == {s.subentry_id for s in entry.subentries.values()}
@@ -53,6 +54,7 @@ async def test_diagnostics_of_a_running_plant(hass: HomeAssistant, entry: MockCo
 
 async def test_diagnostics_of_a_plant_that_did_not_load(hass: HomeAssistant, entry: MockConfigEntry) -> None:
     result = await async_get_config_entry_diagnostics(hass, entry)
+    assert next(iter(result)) == "notice"
     assert result["loaded"] is False
     assert len(result["subentries"]) == len(entry.subentries)
 

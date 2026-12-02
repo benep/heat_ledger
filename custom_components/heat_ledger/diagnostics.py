@@ -28,11 +28,17 @@ _LOGGER = logging.getLogger(__name__)
 HISTORY = timedelta(days=7)
 # What a climate entity tells the split: hvac_action, or without it the temperatures (model._wants_heat).
 CLIMATE_ATTRIBUTES = ("hvac_action", "current_temperature", "temperature", "target_temp_low")
+# The first thing in the file: Home Assistant downloads it without asking, so this is the only place to say it.
+NOTICE = (
+    "This file contains what your thermostats, meters and pumps recorded over the last 7 days, which shows when you "
+    "heated. Do not attach it to a public issue or post; share it only in a private way."
+)
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: HeatLedgerConfigEntry) -> dict[str, Any]:
     integration = await async_get_integration(hass, DOMAIN)
     result: dict[str, Any] = {
+        "notice": NOTICE,
         "versions": {"heat_ledger": str(integration.version), "home_assistant": HA_VERSION},
         "language": hass.config.language,
         "data": dict(entry.data),
