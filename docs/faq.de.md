@@ -84,6 +84,35 @@
     - Will ihr Thermostat Wärme? Ein Raum, den die Nachbarräume oder die Sonne mitheizen, bekommt nichts.
     - Steckt sie im richtigen **Heizkreis**? Solange dessen Pumpe steht, bekommen seine Räume nichts.
 
+??? question "Ein Raum bekommt mehr Wärme, als sein Heizkörper abgeben kann."
+
+    Teilst du die Wärme eines Raums durch die Zeit, in der sein Thermostat geheizt hat, liegt das Ergebnis manchmal
+    über seiner Nennleistung. Die Nennleistung gilt bei 75/65 °C: Mit heißerem Wasser gibt ein Heizkörper etwas mehr
+    ab (bei 90/70 °C etwa ein Viertel), mit kühlerem deutlich weniger (bei 55/45 °C etwa die Hälfte). Für die
+    Aufteilung spielt das keine Rolle, denn die Nennleistung ist nur ein Gewicht, und das Wasser ist für alle
+    Heizkörper gleich warm.
+
+    Innerhalb einer Stunde kann ein Raum viel mehr bekommen: Wärme, die ankam, während kein Raum Wärme wollte, wartet
+    und geht dann an die nächsten Räume, die anfordern. Ein Raum, der nach einer Pause kurz heizt, bekommt sie ganz.
+    Liegt ein Raum aber **über ganze Tage** weit über dem, was sein Heizkörper abgeben kann, fließt Wärme irgendwo, wo
+    Heat Ledger sie nicht sieht:
+
+    - **Das Warmwasser fehlt.** Heizt der Kessel auch das Warmwasser und es ist nicht eingetragen, landet dessen Wärme
+      bei den Räumen. Trag es mit **Verbraucher hinzufügen → Warmwasser** ein, mit dem Sensor seiner Ladepumpe.
+    - **Die Heizkreispumpe fehlt.** Ohne sie zählt ein Raum immer dann, wenn sein Thermostat Wärme will, auch während
+      der Kessel nur das Warmwasser heizt. Trag sie mit **Heizkreis hinzufügen** ein und wähle danach in jeder
+      Raumheizung den Heizkreis.
+    - **Ventile, die nicht schließen.** Ein Heizkörper wird warm, obwohl sein Thermostat nicht heizt: Sein Ventil
+      schließt nicht ganz, oder die Pumpe drückt gegen geschlossene Ventile, und das Wasser fließt durch den Heizkörper
+      mit dem geringsten Widerstand, oft den nächsten an der Pumpe (ein Überströmventil verhindert das). Heat Ledger
+      sieht nur die Anforderung, also bekommen diese Wärme die Räume, die gerade heizen. Fühl nach einem Heizlauf,
+      welche Heizkörper warm sind, obwohl ihr Thermostat nicht heizt.
+    - **Die Anforderung kommt von einer Raumregelung.** Liest Heat Ledger die Anforderung einer Regelung, die die
+      Thermostate steuert, können die Ventile öfter offen sein, als sie sagt. Wähle dann das Thermostat selbst, mit
+      seiner Ventilstellung in %, falls es eine gibt (siehe [Genauer machen](more-accurate.md#anforderung-in)).
+    - **Heizkörper ohne Thermostat** in Home Assistant (ein Handtuchheizkörper, ein Heizkörper mit Handventil): Ihre
+      Wärme wird auf die Räume verteilt, die eines haben.
+
 ??? question "Der Sensor Nicht verteilte Wärme steigt und fällt. Ist das ein Problem?"
 
     Nein. Das ist die Wärme, die noch auf die Verteilung wartet, zum Beispiel während der Kessel aufheizt und die Pumpen

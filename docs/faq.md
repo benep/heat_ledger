@@ -78,6 +78,33 @@
     - Does its thermostat ask for heat? A room that is warmed by its neighbours, or by the sun, gets nothing.
     - Is it in the right **heating circuit**? While that circuit's pump stands still, its rooms get nothing.
 
+??? question "A room gets more heat than its radiator can give off."
+
+    Divide a room's heat by the time its thermostat was heating, and sometimes the result is above its nominal power.
+    The nominal power holds at 75/65 °C: with hotter water a radiator gives off a little more (about a quarter more at
+    90/70 °C), with cooler water much less (about half at 55/45 °C). For the split this does not matter, because the
+    nominal power is only a weight and the water temperature is the same for all radiators.
+
+    Within an hour, a room can get much more: heat that arrived while no room asked for any waits and then goes to the
+    next rooms that do. A room that heats briefly after a pause gets all of it. If a room stays far above what its
+    radiator can give off **over whole days**, heat flows somewhere Heat Ledger does not see:
+
+    - **The hot water is missing.** If the boiler also heats the hot water and it is not set up, that heat goes to the
+      rooms. Add it with **Add consumer → Hot water**, with the sensor of its charging pump.
+    - **The circuit pump is missing.** Without it, a room counts whenever its thermostat asks for heat, also while the
+      boiler only heats the hot water. Add it with **Add heating circuit**, then choose the circuit in each room
+      heating.
+    - **Valves that do not close.** A radiator gets warm although its thermostat is not heating: its valve does not
+      close fully, or the pump pushes against closed valves and the water flows through the radiator with the least
+      resistance, often the one nearest the pump (a bypass or overflow valve prevents that). Heat Ledger only sees the
+      demand, so the rooms that are heating at that time get this heat. After a heating cycle, feel which radiators are
+      warm while their thermostat is idle.
+    - **The demand comes from a room controller.** If Heat Ledger reads the demand of a controller that sets the
+      thermostats, the valves may be open more often than it says. Choose the thermostat itself instead, with its
+      valve position in % if there is one (see [More accurate](more-accurate.md#demand-in)).
+    - **Radiators without a thermostat** in Home Assistant (a towel rail, a radiator with a manual valve): their heat
+      is shared out between the rooms that have one.
+
 ??? question "The sensor Unassigned heat goes up and down. Is that a problem?"
 
     No. It is the heat that waits to be shared out, for example while the boiler warms up and the pumps stand still.
