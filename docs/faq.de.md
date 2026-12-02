@@ -131,5 +131,6 @@
 
     Eröffne ein Issue auf [GitHub](https://github.com/benep/heat_ledger/issues). Hänge bitte die **Diagnose** an: auf
     der Seite der Integration die drei Punkte, **Diagnose herunterladen**. Sie enthält deine Einrichtung, den Stand der
-    Aufteilung und den aktuellen Zustand der Entitäten, die Heat Ledger liest (Zähler, Thermostate, Pumpen), sonst
-    nichts.
+    Aufteilung und den Verlauf der letzten 7 Tage: der Entitäten, die Heat Ledger liest (Zähler, Thermostate, Pumpen),
+    und seiner eigenen Sensoren. Sonst nichts. Damit lässt sich die Aufteilung genau so nachrechnen, wie sie bei dir
+    lief.

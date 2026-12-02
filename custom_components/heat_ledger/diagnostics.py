@@ -1,20 +1,33 @@
 """Diagnostics download: everything needed to reproduce a split, for bug reports.
 
-Contains the plant as configured, the stored state of the ledger and the current state of every input entity. It
-holds no credentials; entity IDs and names (rooms, devices) are included, as in the diagnostics of most integrations.
+Contains the plant as configured, the stored state of the ledger, the current state of every input entity and, with
+the recorder, the recorded states of the inputs and of Heat Ledger's own entities over the last days, so the split can
+be replayed from the download alone. It holds no credentials and no entity the plant does not read; entity IDs and
+names (rooms, devices) are included, as in the diagnostics of most integrations.
 """
 
 from __future__ import annotations
 
+import logging
+from datetime import timedelta
 from typing import Any
 
 from homeassistant.const import __version__ as HA_VERSION
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, State
+from homeassistant.helpers import entity_registry as er
 from homeassistant.loader import async_get_integration
+from homeassistant.util import dt as dt_util
 
 from . import HeatLedgerConfigEntry
 from .const import DOMAIN
 from .engine import consumer_basis
+from .runtime import HeatLedgerRuntime
+
+_LOGGER = logging.getLogger(__name__)
+
+HISTORY = timedelta(days=7)
+# What a climate entity tells the split: hvac_action, or without it the temperatures (model._wants_heat).
+CLIMATE_ATTRIBUTES = ("hvac_action", "current_temperature", "temperature", "target_temp_low")
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: HeatLedgerConfigEntry) -> dict[str, Any]:
@@ -64,4 +77,49 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: HeatLed
     result["blocked_by"] = list(ledger.blocked_by)
     result["ledger"] = ledger.to_dict()
     result["backfill"] = runtime.backfill
+    result["history"] = await _async_history(hass, entry, runtime)
     return result
+
+
+async def _async_history(
+    hass: HomeAssistant, entry: HeatLedgerConfigEntry, runtime: HeatLedgerRuntime
+) -> dict[str, Any] | None:
+    """The recorded states of the inputs and of Heat Ledger's own entities over the last HISTORY, every change with
+    its time in seconds since 1970 (UTC), and when Home Assistant started meanwhile. None without the recorder; a
+    failure is reported in the download instead of failing it."""
+    if "recorder" not in hass.config.components:
+        return None
+    from homeassistant.components.recorder import get_instance, history
+
+    from .backfill import recorder_starts
+
+    end = dt_util.utcnow()
+    start = end - HISTORY
+    own = [e.entity_id for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)]
+    entity_ids = sorted({*runtime.kinds, *own})
+
+    def read() -> dict[str, list[State]]:
+        # Every change, also of an attribute (hvac_action is one), with the state at the start.
+        return history.get_significant_states(hass, start, end, entity_ids, None, True, False, False, False)
+
+    instance = get_instance(hass)
+    try:
+        states = await instance.async_add_executor_job(read)
+        starts = await instance.async_add_executor_job(recorder_starts, hass, start)
+    except Exception as err:  # the rest of the download is still worth having
+        _LOGGER.warning("%s: the recorded states could not be read for the diagnostics", entry.title, exc_info=True)
+        return {"error": repr(err)}
+    return {
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "home_assistant_starts": [dt_util.utc_from_timestamp(t).isoformat() for t in starts],
+        "states": {entity_id: [_row(state) for state in rows] for entity_id, rows in sorted(states.items())},
+    }
+
+
+def _row(state: State) -> list[Any]:
+    """[time, state], for a climate entity with the attributes the split reads."""
+    row: list[Any] = [round(state.last_updated_timestamp, 3), state.state]
+    if state.entity_id.startswith("climate."):  # a recorded state has no domain
+        row.append({name: state.attributes.get(name) for name in CLIMATE_ATTRIBUTES})
+    return row

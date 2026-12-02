@@ -1036,7 +1036,7 @@ async def _async_replay(hass: HomeAssistant, runtime: HeatLedgerRuntime, begin: 
         for key, kind in kinds.items()
         if (state := hass.states.get(key)) is not None and state.last_updated < begin
     }
-    starts = await instance.async_add_executor_job(_recorder_starts, hass, begin - START_GRACE)
+    starts = await instance.async_add_executor_job(recorder_starts, hass, begin - START_GRACE)
     feeder = _Feeder(runtime.plant, kinds, units, begin.timestamp(), initial, starts)
     entity_ids = list(kinds)
 
@@ -1058,7 +1058,7 @@ async def _async_replay(hass: HomeAssistant, runtime: HeatLedgerRuntime, begin: 
     return feeder
 
 
-def _recorder_starts(hass: HomeAssistant, since: datetime) -> list[float]:
+def recorder_starts(hass: HomeAssistant, since: datetime) -> list[float]:
     """When the recorder started since then, that is, Home Assistant. Read from the recorder's own table, which no
     public function returns; if that fails, no state counts as written at a start."""
     global _starts_unreadable_logged

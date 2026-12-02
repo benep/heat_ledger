@@ -520,7 +520,7 @@ async def record_pump_late(hass: HomeAssistant, freezer: FrozenDateTimeFactory, 
 
 def started_at(monkeypatch: pytest.MonkeyPatch, *starts: datetime) -> None:
     """When Home Assistant started, as the recorder's table of runs would have it."""
-    monkeypatch.setattr(backfill, "_recorder_starts", lambda *_: [start.timestamp() for start in starts])
+    monkeypatch.setattr(backfill, "recorder_starts", lambda *_: [start.timestamp() for start in starts])
 
 
 @pytest.mark.parametrize("before", [[], ["unavailable", "unknown"]], ids=["state", "unavailable at first"])
@@ -608,7 +608,7 @@ async def test_an_input_with_no_state_in_the_days_and_a_restart_after(
 async def test_the_starts_of_home_assistant_are_read_from_the_recorder(
     recorder_mock: Recorder, hass: HomeAssistant
 ) -> None:
-    starts = await get_instance(hass).async_add_executor_job(backfill._recorder_starts, hass, at(0))
+    starts = await get_instance(hass).async_add_executor_job(backfill.recorder_starts, hass, at(0))
 
     assert starts
     assert starts[-1] <= at(6).timestamp() + 60
@@ -1124,7 +1124,7 @@ async def test_a_meter_without_states_in_the_days(
 async def test_the_starts_of_home_assistant_at_their_time(recorder_mock: Recorder, hass: HomeAssistant) -> None:
     """The recorder started with the test, at 6:00 UTC: read back at that time, not shifted by a time zone."""
     await hass.config.async_set_time_zone("America/New_York")
-    starts = await get_instance(hass).async_add_executor_job(backfill._recorder_starts, hass, at(0))
+    starts = await get_instance(hass).async_add_executor_job(backfill.recorder_starts, hass, at(0))
 
     assert abs(starts[-1] - at(6).timestamp()) < 5
 

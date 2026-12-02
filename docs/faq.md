@@ -122,5 +122,6 @@
 ??? question "Something is wrong. How do I report it?"
 
     Open an issue on [GitHub](https://github.com/benep/heat_ledger/issues). Please attach the **diagnostics**: on the
-    integration page, the three dots, **Download diagnostics**. It contains your setup, the state of the split and the
-    current state of the entities Heat Ledger reads (your meter, thermostats and pumps), nothing else.
+    integration page, the three dots, **Download diagnostics**. It contains your setup, the state of the split, and what
+    the entities Heat Ledger reads (your meter, thermostats and pumps) and its own sensors recorded over the last 7 days,
+    nothing else. With it, the split can be calculated again exactly as it ran at your place.

@@ -130,7 +130,7 @@ Heat Ledger is in **beta**.
   gets nothing, what to do about a spike.
 - Something is wrong, or the numbers look odd? [Open an issue](https://github.com/benep/heat_ledger/issues) and
   attach the **diagnostics**: on the integration page, the three dots, **Download diagnostics**. It contains your
-  setup and the current state of the entities Heat Ledger reads, nothing else.
+  setup and what the entities Heat Ledger reads and its own sensors recorded over the last 7 days, nothing else.
 
 ## For developers
 
