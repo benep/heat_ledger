@@ -130,7 +130,7 @@ Heat Ledger is in **beta**.
   gets nothing, what to do about a spike.
 - Something is wrong, or the numbers look odd? [Open an issue](https://github.com/benep/heat_ledger/issues) and
   describe it. Please do not attach the **diagnostics** there: they contain what your thermostats and meters
-  recorded over the last 7 days. If they are needed, we share them only in a private way.
+  recorded over the last days (up to 30). If they are needed, we share them only in a private way.
 
 ## For developers
 

@@ -3,16 +3,19 @@
 from __future__ import annotations
 
 import json
+from datetime import timedelta
 from typing import Any
 
 import pytest
 from homeassistant.components.recorder import Recorder
 from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import entity_registry as er
+from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.components.recorder.common import async_wait_recording_done
 
-from custom_components.heat_ledger.diagnostics import _row, async_get_config_entry_diagnostics
+from custom_components.heat_ledger import diagnostics
+from custom_components.heat_ledger.diagnostics import MAX_DAYS, _row, async_get_config_entry_diagnostics
 
 from .common import BOILER, LIVING_DEMAND, PUMP, later, next_interval, setup
 
@@ -82,6 +85,36 @@ async def test_history_of_the_inputs_and_the_own_entities(
     assert own
     assert own <= set(history["states"])  # the counters and the account, for comparing a replay with them
     assert history["home_assistant_starts"]
+    assert history["days"] == recorder_mock.keep_days  # 10 unless set otherwise
+    assert history["truncated"] == {}
+
+
+async def test_history_covers_what_the_recorder_keeps_up_to_a_month(
+    recorder_mock: Recorder, hass: HomeAssistant, entry: MockConfigEntry, freezer, monkeypatch
+) -> None:
+    await setup(hass, entry)
+    monkeypatch.setattr(recorder_mock, "keep_days", 3)
+    history = (await async_get_config_entry_diagnostics(hass, entry))["history"]
+    assert history["days"] == 3
+    assert dt_util.parse_datetime(history["end"]) - dt_util.parse_datetime(history["start"]) == timedelta(days=3)
+
+    monkeypatch.setattr(recorder_mock, "keep_days", 365)
+    assert (await async_get_config_entry_diagnostics(hass, entry))["history"]["days"] == MAX_DAYS
+
+
+async def test_history_keeps_the_latest_rows_of_a_busy_entity(
+    recorder_mock: Recorder, hass: HomeAssistant, entry: MockConfigEntry, freezer, monkeypatch
+) -> None:
+    await setup(hass, entry)
+    for value in ("101.0", "102.0", "103.0", "104.0"):
+        hass.states.async_set(BOILER, value, {"unit_of_measurement": "kWh"})
+        await later(hass, freezer, 60)
+    await async_wait_recording_done(hass)
+    monkeypatch.setattr(diagnostics, "MAX_ROWS", 2)
+
+    history = (await async_get_config_entry_diagnostics(hass, entry))["history"]
+    assert [state for _, state in history["states"][BOILER]] == ["103.0", "104.0"]
+    assert history["truncated"][BOILER] == 2
 
 
 def test_a_climate_row_keeps_what_the_split_reads() -> None:

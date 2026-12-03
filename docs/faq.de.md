@@ -178,7 +178,8 @@
     Eröffne ein Issue auf [GitHub](https://github.com/benep/heat_ledger/issues) und beschreib, was nicht stimmt.
 
     Hänge die **Diagnosedaten** bitte **nicht** an das Issue. Sie enthalten deine Einrichtung, den Stand der
-    Aufteilung und den Verlauf der letzten 7 Tage: der Entitäten, die Heat Ledger liest (Zähler, Thermostate, Pumpen),
-    und seiner eigenen Sensoren. Daraus lässt sich ablesen, wann bei dir geheizt wurde. Werden sie gebraucht, teilen wir
-    sie nur über einen privaten Weg. Damit lässt sich die Aufteilung dann genau so nachrechnen, wie sie bei dir lief.
-    Du findest sie auf der Seite der Integration unter den drei Punkten, **Diagnosedaten herunterladen**.
+    Aufteilung und den Verlauf der letzten Tage, so viele der Recorder von Home Assistant hält (standardmäßig 10),
+    höchstens 30: der Entitäten, die Heat Ledger liest (Zähler, Thermostate, Pumpen), und seiner eigenen Sensoren.
+    Daraus lässt sich ablesen, wann bei dir geheizt wurde. Werden sie gebraucht, teilen wir sie nur über einen privaten
+    Weg. Damit lässt sich die Aufteilung dann genau so nachrechnen, wie sie bei dir lief. Du findest sie auf der Seite
+    der Integration unter den drei Punkten, **Diagnosedaten herunterladen**.
