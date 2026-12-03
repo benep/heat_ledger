@@ -13,6 +13,27 @@ DEFAULT_RADIATOR_POWER_W = 1000.0
 DEFAULT_HOT_WATER_POWER_W = 10000.0
 DEFAULT_SPECIFIC_POWER_W_PER_M2 = 60.0
 
+# A thermostatic head that Home Assistant does not see: its setting 1 to 5 stands for about 12 to 28 °C, 4 °C a step,
+# on most heads. It keeps the room at that temperature, and a room needs heat in proportion to how much warmer it is
+# than outside. Compared at the mean outdoor temperature of a heating season, setting 3 (20 °C) takes its nominal
+# power, as a radiator without a setting does.
+SETTING_MIN = 1.0
+SETTING_MAX = 5.0
+SETTING_REFERENCE = 3.0
+MEAN_OUTDOOR_C = 5.0
+
+
+def setting_temperature(setting: float) -> float:
+    """The room temperature a thermostatic head keeps at this setting, in °C."""
+    return 8.0 + 4.0 * setting
+
+
+def setting_share(setting: float) -> float:
+    """The share of its nominal power a radiator takes at this setting of its thermostatic head: 1 at setting 3."""
+    setting = min(max(setting, SETTING_MIN), SETTING_MAX)
+    reference = setting_temperature(SETTING_REFERENCE) - MEAN_OUTDOOR_C
+    return (setting_temperature(setting) - MEAN_OUTDOOR_C) / reference
+
 
 class SizeMethod(StrEnum):
     """How the size of a consumer is known, rough to precise."""
@@ -60,6 +81,13 @@ class Size:
 class Demand:
     method: DemandMethod = DemandMethod.ALWAYS
     key: str | None = None
+    # Without a reading (ALWAYS): the setting of its thermostatic head, if known; it scales the weight.
+    setting: float | None = None
+
+    @property
+    def always_share(self) -> float:
+        """The demand of a consumer without a reading."""
+        return 1.0 if self.setting is None else setting_share(self.setting)
 
 
 @dataclass(frozen=True)

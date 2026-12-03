@@ -253,12 +253,14 @@
                 "meter_entity_id": "Wärmemengenzähler",
                 "nominal_power_w": "Nennleistung",
                 "area_m2": "Raumfläche",
+                "head_setting": "Stufe am Thermostatkopf",
                 "demand_type": "Anforderung in % ist"
               },
               "data_description": {
                 "meter_entity_id": "Nur wenn ein Wärmemengenzähler eingebaut ist: Er misst die Wärme dieser Raumheizung und ersetzt die Schätzung, die Felder darunter braucht es dann nicht.",
                 "nominal_power_w": "Wärmeleistung laut Typenschild oder Datenblatt (bei 75/65/20 °C). Am genauesten.",
                 "area_m2": "Wenn die Nennleistung unbekannt ist. Nicht zusammen mit der Nennleistung.",
+                "head_setting": "Für ein mechanisches Thermostat, mit leerem Thermostat oder Anforderung: die Zahl, auf die der Kopf gedreht ist, 1 bis 5, auch halbe Stufen. Eine Schätzung: Bei 3 bekommt der Heizkörper seine Nennleistung, jede Stufe darüber oder darunter etwa ein Viertel mehr oder weniger. Ein smartes Thermostat, das Home Assistant sieht, ist genauer.",
                 "demand_type": "Nur für eine Anforderung in %."
               }
             }
@@ -313,6 +315,7 @@
         "power_or_area": "Gib die Nennleistung oder die Fläche ein, nicht beides.",
         "pump_or_meter_required": "Wähle die Warmwasser-Ladung oder, unter „Genauer machen“, einen Wärmemengenzähler.",
         "no_statistics": "Wähle einen Sensor mit Zustandsklasse (Messung): Nur dann hebt Home Assistant seine Stundenmittel auf.",
+        "setting_needs_no_demand": "Die Stufe am Thermostatkopf gibt es nur für ein mechanisches Thermostat, mit leerem Thermostat oder Anforderung: Entferne eins von beiden.",
         "not_power": "Wähle die Leistung der Pumpe, einen Sensor in W oder kW.",
         "history_needs_pump": "Die Leistung einer Pumpe steht für ihren Binärsensor: Wähle auch die Pumpe."
       },
@@ -363,6 +366,7 @@
             "name": "Anforderung",
             "state": {
               "always": "Immer",
+              "setting": "Stufe am Thermostatkopf",
               "hvac_action": "Thermostat heizt oder nicht",
               "on_off": "An oder aus",
               "percent": "Anforderung in %",

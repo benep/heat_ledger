@@ -68,6 +68,7 @@ from .const import (
     CONF_ENTITY,
     CONF_ESTIMATE,
     CONF_FACTOR,
+    CONF_HEAD_SETTING,
     CONF_HISTORY_ENTITY,
     CONF_KIND,
     CONF_LOSS_KW,
@@ -88,7 +89,7 @@ from .const import (
     SUBENTRY_CONSUMER,
     SUBENTRY_SOURCE,
 )
-from .engine import DemandMethod, SizeMethod
+from .engine import SETTING_MAX, SETTING_MIN, DemandMethod, SizeMethod
 from .model import ENERGY_TO_KWH
 from .texts import async_texts
 
@@ -124,6 +125,7 @@ ERROR_PUMP_OR_METER_REQUIRED = "pump_or_meter_required"
 ERROR_NO_STATISTICS = "no_statistics"
 ERROR_NOT_POWER = "not_power"
 ERROR_HISTORY_NEEDS_PUMP = "history_needs_pump"
+ERROR_SETTING_NEEDS_NO_DEMAND = "setting_needs_no_demand"
 
 
 # --- Selectors ---------------------------------------------------------------------------------------------------
@@ -138,6 +140,10 @@ def _number(unit: str | None = None) -> NumberSelector:
     if unit:
         config["unit_of_measurement"] = unit
     return NumberSelector(config)
+
+
+def _head_setting() -> NumberSelector:
+    return NumberSelector(NumberSelectorConfig(min=SETTING_MIN, max=SETTING_MAX, step=0.5, mode=NumberSelectorMode.BOX))
 
 
 def _select(options: tuple[str, ...], translation_key: str) -> SelectSelector:
@@ -652,12 +658,15 @@ def _radiator_data(
     size: SizeMethod = SizeMethod.DEFAULT,
     size_value: float | None = None,
     meter_entity: str | None = None,
+    head_setting: float | None = None,
 ) -> dict[str, Any]:
     data: dict[str, Any] = {CONF_KIND: KIND_RADIATOR}
     if circuit_id is not None:
         data[CONF_CIRCUIT] = circuit_id
     if demand_entity is None:
         data[CONF_DEMAND_TYPE] = str(DemandMethod.ALWAYS)
+        if head_setting is not None:
+            data[CONF_HEAD_SETTING] = head_setting
     else:
         data[CONF_DEMAND_ENTITY] = demand_entity
         data[CONF_DEMAND_TYPE] = str(demand_method)
@@ -950,6 +959,10 @@ class ConsumerSubentryFlow(_SubentryFlow):
             elif area is not None:
                 size_type, size = SizeMethod.AREA, area
             meter = check.meter(more.get(CONF_METER_ENTITY), SECTION_ACCURACY)
+            # The setting of a thermostatic head stands in for a demand: only without one.
+            setting = more.get(CONF_HEAD_SETTING)
+            if setting is not None and demand is not None:
+                check.errors[SECTION_ACCURACY] = ERROR_SETTING_NEEDS_NO_DEMAND
             data = _radiator_data(
                 circuit if circuit in {c[0] for c in circuits} else None,
                 demand.entity_id if demand is not None else None,
@@ -957,6 +970,7 @@ class ConsumerSubentryFlow(_SubentryFlow):
                 size_type,
                 size,
                 meter.entity_id if meter is not None else None,
+                setting,
             )
             if not check.errors:
                 if demand is not None and demand.domain == "climate":
@@ -981,6 +995,7 @@ class ConsumerSubentryFlow(_SubentryFlow):
                 vol.Optional(CONF_METER_ENTITY): _entity("sensor"),
                 vol.Optional(CONF_NOMINAL_POWER_W): _number("W"),
                 vol.Optional(CONF_AREA_M2): _number("m²"),
+                vol.Optional(CONF_HEAD_SETTING): _head_setting(),
                 vol.Optional(CONF_DEMAND_TYPE, default=str(DemandMethod.PERCENT)): _select(
                     SENSOR_DEMAND_TYPES, "demand_type"
                 ),
@@ -1009,6 +1024,7 @@ class ConsumerSubentryFlow(_SubentryFlow):
                         CONF_DEMAND_TYPE: demand_type if demand_type in SENSOR_DEMAND_TYPES else None,
                         CONF_NOMINAL_POWER_W: size if size_type == SizeMethod.NOMINAL_POWER else None,
                         CONF_AREA_M2: size if size_type == SizeMethod.AREA else None,
+                        CONF_HEAD_SETTING: data.get(CONF_HEAD_SETTING),
                         CONF_METER_ENTITY: data.get(CONF_METER_ENTITY),
                     }
                 ),

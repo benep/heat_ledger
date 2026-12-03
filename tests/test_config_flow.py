@@ -621,6 +621,7 @@ async def test_radiator_everything(hass: HomeAssistant, entry: MockConfigEntry) 
         ({ACCURACY: {"area_m2": 0}}, {ACCURACY: "not_positive"}),
         ({ACCURACY: {CONF_METER_ENTITY: POWER}}, {ACCURACY: "not_cumulative"}),
         ({ACCURACY: {CONF_METER_ENTITY: GAS}}, {ACCURACY: "not_energy"}),
+        ({CONF_DEMAND_ENTITY: CLIMATE, ACCURACY: {"head_setting": 3}}, {ACCURACY: "setting_needs_no_demand"}),
     ],
 )
 async def test_radiator_errors(hass: HomeAssistant, entry: MockConfigEntry, user_input, errors) -> None:
@@ -629,6 +630,27 @@ async def test_radiator_errors(hass: HomeAssistant, entry: MockConfigEntry, user
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == errors
     assert not entry.subentries
+
+
+async def test_radiator_with_the_setting_of_its_thermostatic_head(hass: HomeAssistant, entry: MockConfigEntry) -> None:
+    result = await radiator_form(hass, entry)
+    result = await configure(
+        hass, result, {"name": "Bedroom", ACCURACY: {"nominal_power_w": 1200, "head_setting": 2.5}}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    consumer = only_subentry(entry, SUBENTRY_CONSUMER)
+    assert dict(consumer.data) == {
+        CONF_KIND: "radiator",
+        CONF_DEMAND_TYPE: "always",
+        "head_setting": 2.5,
+        CONF_SIZE_TYPE: "nominal_power",
+        CONF_SIZE_VALUE: 1200,
+    }
+
+    result = await start(hass, entry, SUBENTRY_CONSUMER, consumer.subentry_id)
+    assert suggested(result, "head_setting", ACCURACY) == 2.5
+    result = await configure(hass, result, {"name": "Bedroom", ACCURACY: {"nominal_power_w": 1200}})
+    assert "head_setting" not in entry.subentries[consumer.subentry_id].data  # emptied: as without a setting
 
 
 @pytest.mark.usefixtures("entities")

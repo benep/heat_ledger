@@ -72,8 +72,9 @@ ihm:
 
 - **Wärme zwischen Räumen.** Bei offener Tür heizt das warme Wohnzimmer den Flur mit: Der Heizkörper im Flur bleibt
   aus und bekommt nichts, das Wohnzimmer bekommt alles.
-- **Heizkörper ohne Thermostat** in Home Assistant (ein Handtuchheizkörper, ein Heizkörper im Flur mit Handventil).
-  Ihre Wärme wird auf die Räume verteilt, die eines haben.
+- **Heizkörper, die Home Assistant nicht sieht** (mit mechanischem Thermostat, ein Handtuchheizkörper mit Handventil).
+  Ihre Wärme wird auf die übrigen Räume verteilt, außer du
+  [trägst sie mit der Stufe ihres Thermostats ein](more-accurate.md#heizkorper-mit-mechanischem-thermostat).
 - **Heizkörper, die nur lauwarm werden**, obwohl ihr Thermostat Wärme will, in einer Anlage ohne hydraulischen
   Abgleich. Was du dann einträgst, steht unter [Häufige Fragen](faq.md#die-zahlen).
 - **Sonne und andere Wärme** (Kamin, Kochen, Menschen) zählen nur so weit, wie ein Thermostat deshalb weniger

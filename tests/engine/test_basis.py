@@ -15,6 +15,7 @@ from custom_components.heat_ledger.engine import (
     Size,
     SizeMethod,
     SourceSpec,
+    circuit_basis,
     consumer_basis,
 )
 
@@ -29,6 +30,8 @@ PLANT = PlantSpec(
     ("consumer", "level", "hint"),
     [
         (ConsumerSpec("x", "plain"), Level.ESTIMATED, "demand_hvac_action"),
+        # The setting of a thermostatic head is never suggested; with one, a thermostat still is.
+        (ConsumerSpec("x", "plain", Size(), Demand(setting=2)), Level.ESTIMATED, "demand_hvac_action"),
         (
             ConsumerSpec("x", "plain", Size(), Demand(DemandMethod.VALVE, "v")),
             Level.ESTIMATED,
@@ -74,3 +77,10 @@ def test_basis(consumer, level, hint):
 def test_methods_are_listed():
     consumer = ConsumerSpec("x", "pumped", Size(SizeMethod.AREA, 12), Demand(DemandMethod.PERCENT, "p"))
     assert consumer_basis(PLANT, consumer).methods == {"size": "area", "demand": "percent", "circuit": "pump"}
+
+
+def test_the_setting_of_a_thermostatic_head_is_listed_and_ranks_above_always():
+    head = consumer_basis(PLANT, ConsumerSpec("h", "plain", Size(), Demand(setting=3)))
+    assert head.methods["demand"] == "setting"
+    always = consumer_basis(PLANT, ConsumerSpec("a", "plain"))
+    assert circuit_basis([head, always]).methods["demand"] == "always"  # a sum is as rough as its roughest part

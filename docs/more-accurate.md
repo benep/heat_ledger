@@ -40,6 +40,23 @@ ask for heat, in %.
 | Netatmo, Homematic, many Zigbee valves | The **valve position** in %, if there is one. Then set **Demand in % is** to *Valve position*. |
 | Underfloor heating with actuators | The actuator (on/off). |
 
+## Radiators with a mechanical thermostat
+
+A radiator that Home Assistant does not see, with a mechanical thermostat or a manual valve, can be added as well:
+**Add consumer → Room heating**, and leave **Thermostat or demand** empty. It then counts as always open and takes its
+share by its nominal power whenever heat is shared out. Without it, its heat goes to the rooms Heat Ledger knows.
+
+Under **More accurate**, enter its **Setting of the thermostatic head**: the number the head is turned to, 1 to 5, half
+steps too. A head keeps the room at about 12 °C on 1 and up to 28 °C on 5. At 3 the radiator takes its nominal power,
+each step up or down about a quarter more or less.
+
+!!! info "An estimate"
+
+    The setting tells which temperature the head keeps, not how much water flows through it. Heads differ by a degree
+    or two per step, and the heat a room needs changes with the weather. Such a radiator also takes heat that would
+    otherwise wait, so on a low setting, where the head is closed most of the time, it rather gets too much. A smart
+    thermostat that Home Assistant sees is more accurate.
+
 ## Size: the heat output of each radiator
 
 Without a size, all room heatings count as equal (1000 W each). A big radiator in the living room then counts as much

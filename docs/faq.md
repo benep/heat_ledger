@@ -104,8 +104,9 @@
     - **The demand comes from a room controller.** If Heat Ledger reads the demand of a controller that sets the
       thermostats, the valves may be open more often than it says. Choose the thermostat itself instead, with its
       valve position in % if there is one (see [More accurate](more-accurate.md#demand-in)).
-    - **Radiators without a thermostat** in Home Assistant (a towel rail, a radiator with a manual valve): their heat
-      is shared out between the rooms that have one.
+    - **Radiators Home Assistant does not see** (with a mechanical thermostat or a manual valve, a towel rail): their
+      heat is shared out between the other rooms. Add them as room heating with the setting of their thermostat (see
+      [More accurate](more-accurate.md#radiators-with-a-mechanical-thermostat)).
 
 ??? question "The sensor Unassigned heat goes up and down. Is that a problem?"
 

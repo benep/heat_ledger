@@ -66,8 +66,9 @@ Heat Ledger sees the meter, the pumps and what each thermostat asks for, not the
 
 - **Heat between rooms.** With the door open, the warm living room heats the hall: the hall's radiator stays off and
   gets nothing, the living room gets it all.
-- **Radiators without a thermostat** in Home Assistant (a towel rail, a hallway radiator on a manual valve). Their heat
-  is shared out between the rooms that have one.
+- **Radiators Home Assistant does not see** (with a mechanical thermostat, a towel rail on a manual valve). Their heat
+  is shared out between the other rooms, unless you
+  [add them with the setting of their thermostat](more-accurate.md#radiators-with-a-mechanical-thermostat).
 - **Radiators that only get lukewarm** although their thermostat asks for heat, in a system without hydraulic
   balancing. [Questions](faq.md#the-numbers) explains what to enter for them.
 - **Sun and other heat** (a fireplace, cooking, people) only count as far as they make a thermostat ask for less.

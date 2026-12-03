@@ -91,6 +91,8 @@ def rough_plant(
             demand = consumer.demand
         elif consumer.history_key in hourly and consumer.demand.method is DemandMethod.ON_OFF:
             demand = Demand(DemandMethod.ON_OFF, consumer.history_key)
+        elif consumer.demand.method is DemandMethod.ALWAYS:
+            demand = consumer.demand  # with the setting of its thermostatic head
         else:
             demand = Demand(DemandMethod.ALWAYS)
         size = Size(SizeMethod.NOMINAL_POWER, consumer.size.watts * factors.get(consumer.id, 1.0))

@@ -111,8 +111,9 @@
     - **Die Anforderung kommt von einer Raumregelung.** Liest Heat Ledger die Anforderung einer Regelung, die die
       Thermostate steuert, können die Ventile öfter offen sein, als sie sagt. Wähle dann das Thermostat selbst, mit
       seiner Ventilstellung in %, falls es eine gibt (siehe [Genauer machen](more-accurate.md#anforderung-in)).
-    - **Heizkörper ohne Thermostat** in Home Assistant (ein Handtuchheizkörper, ein Heizkörper mit Handventil): Ihre
-      Wärme wird auf die Räume verteilt, die eines haben.
+    - **Heizkörper, die Home Assistant nicht sieht** (mit mechanischem Thermostat oder Handventil, ein
+      Handtuchheizkörper): Ihre Wärme wird auf die übrigen Räume verteilt. Trag sie als Raumheizung mit der Stufe ihres
+      Thermostats ein (siehe [Genauer machen](more-accurate.md#heizkorper-mit-mechanischem-thermostat)).
 
 ??? question "Der Sensor Nicht verteilte Wärme steigt und fällt. Ist das ein Problem?"
 

@@ -253,12 +253,14 @@
                 "meter_entity_id": "Heat meter",
                 "nominal_power_w": "Nominal power",
                 "area_m2": "Floor area",
+                "head_setting": "Setting of the thermostatic head",
                 "demand_type": "Demand in % is"
               },
               "data_description": {
                 "meter_entity_id": "Only if a heat meter is installed: it measures the heat of this room heating and replaces the estimate, the fields below are then not needed.",
                 "nominal_power_w": "Heat output from the type plate or data sheet (at 75/65/20 °C). The most accurate.",
                 "area_m2": "If the nominal power is unknown. Not together with the nominal power.",
+                "head_setting": "For a mechanical thermostat, with Thermostat or demand left empty: the number its head is turned to, 1 to 5, half steps too. An estimate: at 3 the radiator takes its nominal power, each step up or down about a quarter more or less. A smart thermostat that Home Assistant sees is more accurate.",
                 "demand_type": "Only for a demand in %."
               }
             }
@@ -313,6 +315,7 @@
         "power_or_area": "Enter the nominal power or the area, not both.",
         "pump_or_meter_required": "Choose the hot water charging or, under \"More accurate\", a heat meter.",
         "no_statistics": "Choose a sensor with a state class (measurement): only then does Home Assistant keep its hourly means.",
+        "setting_needs_no_demand": "The setting of the thermostatic head is only for a mechanical thermostat, with Thermostat or demand left empty: remove one of the two.",
         "not_power": "Choose the power of the pump, a sensor in W or kW.",
         "history_needs_pump": "The power of a pump stands in for its binary sensor: choose the pump as well."
       },
@@ -363,6 +366,7 @@
             "name": "Demand",
             "state": {
               "always": "Always",
+              "setting": "Setting of the thermostatic head",
               "hvac_action": "Thermostat heating or not",
               "on_off": "On or off",
               "percent": "Demand in %",

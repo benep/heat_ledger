@@ -4,6 +4,8 @@ from .basis import Basis, Level, circuit_basis, consumer_basis
 from .ledger import Ledger, Reading, Readings
 from .replay import Replay, ReplayResult
 from .spec import (
+    SETTING_MAX,
+    SETTING_MIN,
     ActiveMethod,
     CircuitSpec,
     ConsumerSpec,
@@ -13,9 +15,12 @@ from .spec import (
     Size,
     SizeMethod,
     SourceSpec,
+    setting_share,
 )
 
 __all__ = [
+    "SETTING_MAX",
+    "SETTING_MIN",
     "ActiveMethod",
     "Basis",
     "CircuitSpec",
@@ -34,4 +39,5 @@ __all__ = [
     "SourceSpec",
     "circuit_basis",
     "consumer_basis",
+    "setting_share",
 ]

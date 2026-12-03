@@ -44,7 +44,7 @@ method it allows; nothing else changes. This is the extension point: new levels 
 | Factor | Methods (rough → precise) |
 |---|---|
 | size | default (typical radiator) → floor area → nominal power from type and dimensions → nominal power entered |
-| demand | always on → `hvac_action` heating → heating demand % → valve position % (on/off for actuators) |
+| demand | always on → setting of a thermostatic head → `hvac_action` heating → heating demand % → valve position % (on/off for actuators) |
 | circuit active | always → pump binary sensor |
 | consumer heat | weight split → heat meter (measured) |
 

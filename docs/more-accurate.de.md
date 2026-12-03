@@ -43,6 +43,24 @@ wie viel Wärme sie wollen, in %.
 | Netatmo, Homematic, viele Zigbee-Ventile | Die **Ventilstellung** in %, falls es eine gibt. Stelle dann **Anforderung in % ist** auf *Ventilstellung*. |
 | Fußbodenheizung mit Stellantrieben | Den Stellantrieb (an/aus). |
 
+## Heizkörper mit mechanischem Thermostat
+
+Einen Heizkörper, den Home Assistant nicht sieht, mit einem mechanischen Thermostat oder einem Handventil, kannst du
+auch eintragen: **Verbraucher hinzufügen → Raumheizung**, und lass **Thermostat oder Anforderung** leer. Er gilt dann
+als immer offen und bekommt bei jeder Verteilung seinen Anteil nach Nennleistung. Ohne ihn geht seine Wärme an die
+Räume, die Heat Ledger kennt.
+
+Trag unter **Genauer machen** die **Stufe am Thermostatkopf** ein: die Zahl, auf die der Kopf gedreht ist, 1 bis 5,
+auch halbe Stufen. Ein Kopf hält den Raum auf 1 bei etwa 12 °C und auf 5 bei bis zu 28 °C. Bei 3 bekommt der
+Heizkörper seine Nennleistung, jede Stufe darüber oder darunter etwa ein Viertel mehr oder weniger.
+
+!!! info "Eine Schätzung"
+
+    Die Stufe sagt, welche Temperatur der Kopf hält, nicht wie viel Wasser durchfließt. Die Köpfe der Hersteller
+    weichen je Stufe um ein bis zwei Grad voneinander ab, und wie viel Wärme ein Raum braucht, hängt vom Wetter ab. So
+    ein Heizkörper nimmt auch Wärme, die sonst warten würde: Auf einer niedrigen Stufe, bei der der Kopf meist zu ist,
+    bekommt er deshalb eher zu viel. Ein smartes Thermostat, das Home Assistant sieht, ist genauer.
+
 ## Größe: die Heizleistung jedes Heizkörpers
 
 Ohne Größe zählen alle Raumheizungen gleich (je 1000 W). Ein großer Heizkörper im Wohnzimmer zählt dann so viel wie

@@ -15,9 +15,11 @@ class Level(StrEnum):
     MEASURED = "measured"
 
 
+# Without a reading, but with the setting of its thermostatic head: shown as a demand method of its own.
+SETTING = "setting"
 # Rough to precise. ON_OFF ranks with HVAC_ACTION: both only say on or off.
 SIZE_ORDER = [SizeMethod.DEFAULT, SizeMethod.AREA, SizeMethod.CALCULATED, SizeMethod.NOMINAL_POWER]
-DEMAND_ORDER = [DemandMethod.ALWAYS, DemandMethod.HVAC_ACTION, DemandMethod.PERCENT, DemandMethod.VALVE]
+DEMAND_ORDER = [DemandMethod.ALWAYS, SETTING, DemandMethod.HVAC_ACTION, DemandMethod.PERCENT, DemandMethod.VALVE]
 ACTIVE_ORDER = [ActiveMethod.ALWAYS, ActiveMethod.PUMP]
 
 # Checked in this order: the first factor not at its best method is the next improvement.
@@ -40,9 +42,10 @@ def consumer_basis(plant: PlantSpec, consumer: ConsumerSpec) -> Basis:
         return Basis(Level.MEASURED, {"heat": "meter"}, None)
 
     circuit = plant.circuit(consumer.circuit_id)
+    demand = consumer.demand
     methods = {
         "size": consumer.size.method,
-        "demand": consumer.demand.method,
+        "demand": SETTING if demand.method is DemandMethod.ALWAYS and demand.setting is not None else demand.method,
         "circuit": circuit.active if circuit is not None else ActiveMethod.ALWAYS,
     }
     improvement = None
@@ -58,9 +61,11 @@ def consumer_basis(plant: PlantSpec, consumer: ConsumerSpec) -> Basis:
             order = [SizeMethod.DEFAULT, SizeMethod.NOMINAL_POWER]  # the charging power, nothing in between
         if current not in order:  # a method this order does not know (hot water sized by area): nothing to suggest
             continue
-        index = order.index(current)
-        if index < len(order) - 1:
-            improvement = hint.format(order[index + 1])
+        # The setting is never suggested: a thermostat in Home Assistant tells more, and room heating without any (an
+        # underfloor heating) has no head to set.
+        better = [m for m in order[order.index(current) + 1 :] if m != SETTING]
+        if better:
+            improvement = hint.format(better[0])
             break
     return Basis(Level.ESTIMATED, {k: str(v) for k, v in methods.items()}, improvement)
 

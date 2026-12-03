@@ -436,7 +436,7 @@ class Ledger:
 
     def _demand(self, consumer: ConsumerSpec, missing: list[str]) -> float:
         if consumer.demand.method is DemandMethod.ALWAYS:
-            return 1.0
+            return consumer.demand.always_share
         return self._fraction(consumer.demand.key, missing)
 
     def _active(self, consumer: ConsumerSpec, missing: list[str]) -> float:

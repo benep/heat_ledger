@@ -17,6 +17,7 @@ from .const import (
     CONF_DEMAND_TYPE,
     CONF_ENTITY,
     CONF_FACTOR,
+    CONF_HEAD_SETTING,
     CONF_HISTORY_ENTITY,
     CONF_KIND,
     CONF_LOSS_KW,
@@ -243,6 +244,14 @@ def _circuit(subentry: Subentry) -> CircuitSpec:
     )
 
 
+def _head_setting(data: Mapping[str, Any]) -> float | None:
+    try:
+        setting = float(data[CONF_HEAD_SETTING])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return setting if math.isfinite(setting) else None
+
+
 def _consumer(subentry: Subentry, circuit_ids: set[str]) -> ConsumerSpec:
     data = subentry.data
     hot_water = data.get(CONF_KIND) == KIND_HOT_WATER
@@ -262,7 +271,11 @@ def _consumer(subentry: Subentry, circuit_ids: set[str]) -> ConsumerSpec:
         # A removed circuit leaves the radiator without one (always active) instead of breaking the entry.
         circuit_id=circuit if not hot_water and circuit in circuit_ids else None,
         size=size,
-        demand=Demand(demand_type, demand_entity if demand_type is not DemandMethod.ALWAYS else None),
+        demand=Demand(
+            demand_type,
+            demand_entity if demand_type is not DemandMethod.ALWAYS else None,
+            _head_setting(data) if demand_type is DemandMethod.ALWAYS and not hot_water else None,
+        ),
         meter_key=data.get(CONF_METER_ENTITY) or None,
         hot_water=hot_water,
         history_key=(data.get(CONF_HISTORY_ENTITY) or None) if demand_type is DemandMethod.ON_OFF else None,

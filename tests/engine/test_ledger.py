@@ -60,6 +60,25 @@ def test_weights_follow_size_and_demand_over_time():
     assert ledger.consumer_total("b") == pytest.approx(2.0)
 
 
+@pytest.mark.parametrize(("setting", "share"), [(1, 7 / 15), (2, 11 / 15), (3, 1.0), (4.5, 21 / 15), (5, 23 / 15)])
+def test_setting_of_a_thermostatic_head_scales_its_share(setting, share):
+    """12 to 28 °C, compared at 5 °C outside: setting 3 (20 °C) is the nominal power, as without a setting."""
+    head = ConsumerSpec("head", size=Size(SizeMethod.NOMINAL_POWER, 1000), demand=Demand(setting=setting))
+    plant = PlantSpec((SOURCE,), consumers=(radiator("a", 1000), head))
+    ledger = Ledger(plant)
+    ledger.observe(0, {"sensor.boiler": 0.0})
+    ledger.observe(299, {"sensor.boiler": 10.0})
+    ledger.close_interval(300)
+    assert ledger.consumer_total("head") / ledger.consumer_total("a") == pytest.approx(share)
+    assert conserved(ledger)
+
+
+@pytest.mark.parametrize(("setting", "clamped"), [(0, 1), (9, 5)])
+def test_setting_beyond_the_scale_counts_as_its_end(setting, clamped):
+    assert Demand(setting=setting).always_share == Demand(setting=clamped).always_share
+    assert Demand().always_share == 1.0
+
+
 def test_pump_off_keeps_heat_in_the_account():
     plant = PlantSpec((SOURCE,), (PUMP,), (radiator("a", circuit="circuit"),))
     ledger = Ledger(plant)

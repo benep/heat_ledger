@@ -12,6 +12,7 @@ from custom_components.heat_ledger.const import (
     CONF_DEMAND_TYPE,
     CONF_ENTITY,
     CONF_FACTOR,
+    CONF_HEAD_SETTING,
     CONF_HISTORY_ENTITY,
     CONF_KIND,
     CONF_LOSS_KW,
@@ -119,6 +120,29 @@ def test_input_kinds():
 def test_demand_type_without_entity_is_always():
     sub = Subentry("x", SUBENTRY_CONSUMER, "X", {CONF_KIND: KIND_RADIATOR, CONF_DEMAND_TYPE: "percent"})
     assert build_plant({}, [*SUBENTRIES[:1], sub]).consumers[0].demand.method is DemandMethod.ALWAYS
+
+
+@pytest.mark.parametrize(
+    ("data", "setting"),
+    [
+        ({CONF_KIND: KIND_RADIATOR, CONF_HEAD_SETTING: 2.5}, 2.5),
+        ({CONF_KIND: KIND_RADIATOR, CONF_HEAD_SETTING: "x"}, None),
+        # Only without a demand: a thermostat tells more.
+        (
+            {
+                CONF_KIND: KIND_RADIATOR,
+                CONF_DEMAND_ENTITY: "climate.x",
+                CONF_DEMAND_TYPE: "hvac_action",
+                CONF_HEAD_SETTING: 2.5,
+            },
+            None,
+        ),
+        ({CONF_KIND: KIND_HOT_WATER, CONF_HEAD_SETTING: 2.5}, None),
+    ],
+)
+def test_setting_of_a_thermostatic_head(data, setting):
+    sub = Subentry("x", SUBENTRY_CONSUMER, "X", data)
+    assert build_plant({}, [*SUBENTRIES[:1], sub]).consumers[0].demand.setting == setting
 
 
 @pytest.mark.parametrize(
